@@ -253,8 +253,6 @@ bar-item-time-left-book = Time left in book
 bar-item-clock-24 = Clock (24 h)
 bar-item-clock-12 = Clock (12 h)
 bar-item-battery = Battery
-battery-level = { $percent }%
-battery-level-charging = { $percent }% · Charging
 reader-bar-pages-left =
     { $count ->
         [one] { $count } page left
@@ -2008,6 +2006,7 @@ calibre-address-automatic = Automatic
 calibre-address-note = Automatic finds calibre on your Wi-Fi network. If it can’t, type the address calibre shows, like 192.168.1.20:9090.
 calibre-kw-address = ip, host, port, server
 calibre-address-invalid = Type an address like 192.168.1.20:9090.
+calibre-address-is-catalog = Catalogue addresses go in Library → Catalogs.
 calibre-password = Password
 calibre-password-none = None
 calibre-kw-password = password

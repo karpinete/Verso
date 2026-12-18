@@ -342,6 +342,17 @@ static void walk_offsets(ldomNode *node, VersoCreDoc *doc, bool record_hidden, b
         doc->text_length += node->getText().length();
         return;
     }
+    if (node->getNodeId() == el_binary) {
+        // FB2 keeps its pictures in the book as base64 text, often many times
+        // longer than the story. It counts as no characters, but its nodes
+        // stay in the table: a pointer past the last text lands on one.
+        for (int i = 0; i < node->getChildCount(); ++i) {
+            ldomNode *child = node->getChildNode(i);
+            if (child && child->isText())
+                doc->offsets.emplace_back(child->getDataIndex(), (uint32_t)std::min<uint64_t>(doc->text_length, UINT32_MAX));
+        }
+        return;
+    }
     bool starts_hidden = false;
     bool child_in_subflow = in_subflow;
     if (record_hidden && !in_hidden && !in_subflow) {
@@ -751,7 +762,12 @@ static ldomNode *link_target(ldomNode *a) {
     if (href.length() < 2 || href[0] != '#') return NULL;
     ldomDocument *d = a->getDocument();
     lString32 id = href.substr(1);
-    return d->getNodeById(d->getAttrValueIndex(id.c_str()));
+    ldomNode *target = d->getNodeById(d->getAttrValueIndex(id.c_str()));
+    if (target) return target;
+    // The id itself is never %-encoded, but a link to it can be (as in
+    // LVDocView::goLink).
+    lString32 decoded = DecodeHTMLUrlString(id);
+    return decoded == id ? NULL : d->getNodeById(d->getAttrValueIndex(decoded.c_str()));
 }
 
 static bool same(ldomNode *a, ldomNode *b) {

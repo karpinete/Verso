@@ -56,12 +56,12 @@ instead.
   permission or database error, run each one as
   `/var/local/kmc/bin/su -c "<command>"` instead.
 - **KPM without Wi-Fi:** this needs kTerm already installed, or SSH. Download
-  the `.kpkg` file from the release, such as `verso-0.6.3.kpkg`. Copy it over
+  the `.kpkg` file from the release, such as `verso-0.6.4.kpkg`. Copy it over
   USB to the top folder of the Kindle drive, next to the `documents` folder,
   not inside it. Keep its name exactly as it is; some browsers add `.gz` or
   `.tar` to it, so remove anything added. Eject the Kindle, open kTerm and run
   the command with the real file name, for example
-  `/var/local/kmc/bin/kpm install file:///mnt/us/verso-0.6.3.kpkg`.
+  `/var/local/kmc/bin/kpm install file:///mnt/us/verso-0.6.4.kpkg`.
 - **KUAL:** the same zip adds a KUAL entry. Open **KUAL → Verso → Start Verso**.
 
 **Copying from Windows to newer Kindles:** newer Kindles connect to a
@@ -342,9 +342,9 @@ on a computer connected to the same network.
 Open **Settings → Library → Catalogs → Add catalogue**. Choose a **Preset**
 to fill in all or part of the address. For Calibre, enter the computer's
 address and the server's port followed by `/opds`, for example
-`http://192.168.1.20:8080/opds`. Keep Calibre's server running while you
-browse and download. For a server without a preset, choose **Other** and
-enter its full OPDS address.
+`http://192.168.1.20:8080/opds`. If you leave out `/opds`, Verso adds it.
+Keep Calibre's server running while you browse and download. For a
+server without a preset, choose **Other** and enter its full OPDS address.
 
 Give the catalogue a name and enter a username and password if the server
 requires them. Each field saves when you finish editing it. Tap **Test
@@ -487,7 +487,7 @@ opening. Amazon's AZW3, KFX and MOBI books aren't supported.
   or follow your tap zones.
 - **Page turn animation** (**Settings → Display**, off by default): when on,
   a page swipes in from the side as it turns. The setting is only on Kindles
-  with a MediaTek chip: Paperwhite 5 and 6, Colorsoft, Basic 4 and 5, and the
+  with a MediaTek chip: Paperwhite 5, 6 and 7, Colorsoft, Basic 4 and 5, and the
   Scribes. Page turns that flash, such as chapter starts, pages with pictures
   and the periodic full refresh, don't animate. In dark mode, some Kindles play
   the animation and others, such as the Paperwhite 6, turn the page without
@@ -1192,7 +1192,8 @@ The **Calibre** settings page has these options:
 - **Calibre address:** *Automatic* (the default) finds calibre on your
   network. Some routers block this. If Verso can't find calibre, type the
   address calibre shows in its **Connect/share** menu, such as
-  `192.168.1.20:9090`.
+  `192.168.1.20:9090`. The address of calibre's content server, which ends in
+  `/opds`, goes in [Catalogs](#catalogs) instead.
 - **Password:** if you set a password in calibre's wireless connection
   settings, type the same one here.
 - **Send books to:** the folder that new books go into. By default it's a
